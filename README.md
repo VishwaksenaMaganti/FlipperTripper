@@ -4,6 +4,15 @@ A Royal Enfield Tripper–style turn-by-turn navigation system that turns a **Fl
 
 ---
 
+## Prebuilt Binaries (`build/`)
+
+Ready-to-install builds are included directly in [`build/`](build/):
+
+- **Flipper Zero App:** [`build/flipper_nav_ble.fap`](build/flipper_nav_ble.fap) (also in [`dist/flipper_nav_ble.fap`](dist/flipper_nav_ble.fap))
+- **Android APK:** [`build/FlipperTripperNav.apk`](build/FlipperTripperNav.apk) (also in [`dist/FlipperTripperNav.apk`](dist/FlipperTripperNav.apk))
+
+---
+
 ## What It Does
 
 **FlipperTripper** lets you keep your phone safely in your pocket while mounting your **Flipper Zero** on your scooter or motorcycle handlebar:
@@ -15,11 +24,40 @@ A Royal Enfield Tripper–style turn-by-turn navigation system that turns a **Fl
 
 ---
 
+## Requirements & Firmware Compatibility
+
+### Flipper Zero Firmware Compatibility
+- **Tested Hardware / Firmware:** Tested on a Flipper Zero running **Unleashed Firmware** (`Target 7`, `API 88.2`).
+- **Works on Any Firmware:** Built using standard Flipper Zero F7 GUI (`gui`, `canvas`, `view_port`), Bluetooth Serial (`bt`, `ble_profile_serial`), Notification, and RTC HAL APIs — compatible with **any Flipper Zero firmware** (Official, Unleashed, Momentum, Xtreme, etc.). If your firmware uses a different FAP API version, rebuild `.fap` once with `ufbt` against your firmware's SDK.
+
+### Android Phone Requirements
+- **Android Version:** **Android 8.0 (Oreo, API 26)** or newer (`minSdk 26`, `targetSdk 34` / Android 14).
+- **Hardware:** **Bluetooth Low Energy (BLE)** required (`android.hardware.bluetooth_le`), GPS / Location services, and active Internet connectivity (for Google Maps tiles, Nominatim place search, and OSRM turn routing).
+- **Permissions Required:**
+  - **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`) — live speed, heading, route progress, and BLE scanning on Android 8–11.
+  - **Bluetooth / Nearby Devices** (`BLUETOOTH_SCAN` & `BLUETOOTH_CONNECT` on Android 12+; `BLUETOOTH` & `BLUETOOTH_ADMIN` on Android 8–11) — BLE discovery, pairing, and auto-reconnection.
+  - **Notifications** (`POST_NOTIFICATIONS` on Android 13+) — foreground ride notification.
+  - **Notification Access** (`Tripper Google Maps Sync`) — optional, enables reading turn-by-turn cues directly from the official Google Maps app.
+
+---
+
 ## Screenshots
+
+### Android Companion App
 
 | Active Turn-by-Turn Navigation | Bike Dashboard & Fuel Calculator | Flipper Zero Connection Hub |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/navigate_screen.jpg" width="240" alt="Active Turn-by-Turn Navigation Screen"/> | <img src="docs/screenshots/my_bike_screen.jpg" width="240" alt="Scooty Pep Vehicle Dashboard and Fuel Economy Calculator"/> | <img src="docs/screenshots/flipper_hub_screen.jpg" width="240" alt="Flipper Zero BLE Connection Hub"/> |
+
+### Flipper Zero App (Captured on Unleashed Firmware)
+
+| Waiting for Phone (BLE) | Landscape Turn HUD | Portrait Turn HUD |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/flipper_waiting.png" width="260" alt="Flipper Zero Waiting for Phone Screen"/> | <img src="docs/screenshots/flipper_landscape_hud.png" width="260" alt="Flipper Zero Landscape Turn HUD"/> | <img src="docs/screenshots/flipper_portrait_hud.png" width="260" alt="Flipper Zero Portrait Turn HUD"/> |
+
+| Landscape Map Mode | Portrait Map Mode |
+| :---: | :---: |
+| <img src="docs/screenshots/flipper_landscape_map.png" width="280" alt="Flipper Zero Landscape Map Mode"/> | <img src="docs/screenshots/flipper_portrait_map.png" width="280" alt="Flipper Zero Portrait Map Mode"/> |
 
 ---
 
@@ -92,37 +130,39 @@ Newline-terminated UTF-8 frames sent from Android to Flipper:
 ├── application.fam                   # Flipper Zero FAP manifest (Target 7, API 88.2)
 ├── flipper_nav_ble.c                 # Flipper Zero C app (BLE serial, HUD/Map UI, marquee, RTC backlight)
 ├── flipper_nav_ble.png               # 10x10 1-bit Flipper app icon
-├── docs/
-│   └── screenshots/                  # Companion Android app screenshots
-├── dist/
+├── build/
 │   ├── flipper_nav_ble.fap           # Prebuilt Flipper Zero application
 │   └── FlipperTripperNav.apk         # Prebuilt Android debug APK
-├── android-app/
-│   ├── build.gradle.kts              # Top-level Gradle config
-│   ├── settings.gradle.kts           # Module configuration
-│   └── app/
-│       ├── build.gradle.kts          # App module config (minSdk 26, targetSdk 34, osmdroid 6.1.18)
-│       └── src/main/
-│           ├── AndroidManifest.xml
-│           ├── java/com/flipper/trippernav/
-│           │   ├── TripperApp.kt
-│           │   ├── MainActivity.kt
-│           │   ├── ble/FlipperBleManager.kt
-│           │   └── nav/
-│           │       ├── NavModels.kt
-│           │       ├── RoutingRepository.kt
-│           │       ├── NavigationService.kt
-│           │       └── GoogleMapsNotificationListener.kt
-│           └── res/                  # Layouts, drawables, Redline Moto palette
-└── stitch_apex_moto_navigator.zip    # Flipper LCD HTML reference templates
+├── dist/
+│   ├── flipper_nav_ble.fap           # Prebuilt Flipper Zero application (uFBT output)
+│   └── FlipperTripperNav.apk         # Prebuilt Android debug APK
+├── docs/
+│   └── screenshots/                  # Android & Flipper Zero screenshots
+└── android-app/
+    ├── build.gradle.kts              # Top-level Gradle config
+    ├── settings.gradle.kts           # Module configuration
+    └── app/
+        ├── build.gradle.kts          # App module config (minSdk 26, targetSdk 34, osmdroid 6.1.18)
+        └── src/main/
+            ├── AndroidManifest.xml
+            ├── java/com/flipper/trippernav/
+            │   ├── TripperApp.kt
+            │   ├── MainActivity.kt
+            │   ├── ble/FlipperBleManager.kt
+            │   └── nav/
+            │       ├── NavModels.kt
+            │       ├── RoutingRepository.kt
+            │       ├── NavigationService.kt
+            │       └── GoogleMapsNotificationListener.kt
+            └── res/                  # Layouts, drawables, Redline Moto palette
 ```
 
 ---
 
 ## Prebuilt Installation
 
-1. **Flipper Zero:** Copy `dist/flipper_nav_ble.fap` to your Flipper SD card under `/ext/apps/Bluetooth/flipper_nav_ble.fap` and launch **Apps → Bluetooth → Flipper Nav BLE**.
-2. **Android Phone:** Install `dist/FlipperTripperNav.apk`. Grant **Location**, **Nearby Devices / Bluetooth**, and (if syncing with the official Google Maps app) **Notification Access** for *Tripper Google Maps Sync* in the **Flipper** tab.
+1. **Flipper Zero:** Copy `build/flipper_nav_ble.fap` to your Flipper SD card under `/ext/apps/Bluetooth/flipper_nav_ble.fap` and launch **Apps → Bluetooth → Flipper Nav BLE**.
+2. **Android Phone:** Install `build/FlipperTripperNav.apk`. Grant **Location**, **Nearby Devices / Bluetooth**, and (if syncing with the official Google Maps app) **Notification Access** for *Tripper Google Maps Sync* in the **Flipper** tab.
 3. Pair once via **Connect Flipper**; subsequent launches automatically reconnect to your saved Flipper Zero.
 
 ---
@@ -136,7 +176,7 @@ Requires [uFBT](https://pypi.org/project/ufbt/) (`uv tool run ufbt` or `ufbt`):
 python -m uv tool run ufbt
 ```
 
-Output `.fap` is installed to `dist/flipper_nav_ble.fap`.
+Output `.fap` is installed to `dist/flipper_nav_ble.fap` (copy to `build/flipper_nav_ble.fap` if updating prebuilt binaries).
 
 ### 2. Build Android APK
 Requires **JDK 17** and **Android SDK (API 34)**:
@@ -146,4 +186,4 @@ cd android-app
 ./gradlew assembleDebug --no-daemon
 ```
 
-> **Note:** `android-app/app/build.gradle.kts` directs Gradle's intermediate build output to `${java.io.tmpdir}/flipper_tripper_build/app` to prevent cloud-sync file locks. After building, copy `outputs/apk/debug/app-debug.apk` from that directory to `dist/FlipperTripperNav.apk`.
+> **Note:** `android-app/app/build.gradle.kts` directs Gradle's intermediate build output to `${java.io.tmpdir}/flipper_tripper_build/app` to prevent cloud-sync file locks. After building, copy `outputs/apk/debug/app-debug.apk` from that directory to `build/FlipperTripperNav.apk` and `dist/FlipperTripperNav.apk`.

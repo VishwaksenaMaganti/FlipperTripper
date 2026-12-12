@@ -9,14 +9,14 @@ Thumbs.db
 .DS_Store
 *.log
 
-# Flipper debug & local uFBT artifacts (keep prebuilt dist/*.fap)
+# Flipper debug & local uFBT artifacts (keep prebuilt build/*.fap & dist/*.fap)
 dist/debug/
 *.elf
 *.map
 *.impsyms
 .ufbt/
 
-# Android / Gradle local & build outputs (keep prebuilt dist/*.apk)
+# Android / Gradle local & build outputs (keep prebuilt build/*.apk & dist/*.apk)
 android-app/.gradle/
 android-app/local.properties
 android-app/build/
