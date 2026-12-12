@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_tripper"
+        android:icon="@drawable/ic_turn_straight"
+        android:title="Tripper" />
+    <item
+        android:id="@+id/nav_scooter"
+        android:icon="@drawable/ic_scooty_pep_red"
+        android:title="Scooter" />
+    <item
+        android:id="@+id/nav_navigate"
+        android:icon="@drawable/ic_tab_navigate"
+        android:title="Navigate" />
+    <item
+        android:id="@+id/nav_gmaps_sync"
+        android:icon="@drawable/ic_helmet_tripper"
+        android:title="Maps Sync" />
+</menu>

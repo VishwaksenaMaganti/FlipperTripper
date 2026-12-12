@@ -1,0 +1,63 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="48dp"
+    android:viewportWidth="64"
+    android:viewportHeight="48">
+    <!-- Ground shadow -->
+    <path
+        android:fillColor="#44000000"
+        android:pathData="M10,41 Q32,44 54,41 Q32,39 10,41 Z" />
+    <!-- Rear Wheel -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M15,30 A7,7 0 1,0 15,44 A7,7 0 1,0 15,30 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M15,33.5 A3.5,3.5 0 1,0 15,40.5 A3.5,3.5 0 1,0 15,33.5 Z" />
+    <!-- Front Wheel -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M49,30 A7,7 0 1,0 49,44 A7,7 0 1,0 49,30 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M49,33.5 A3.5,3.5 0 1,0 49,40.5 A3.5,3.5 0 1,0 49,33.5 Z" />
+    <!-- Exhaust / Floorboard -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M18,34 L38,34 L41,37 L18,37 Z" />
+    <!-- Red Scooty Pep Rear Body -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M8,24 Q14,20 26,22 L32,32 L11,33 Q8,30 8,24 Z" />
+    <!-- Glossy Red Highlight -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M11,24 Q18,22 25,24 L27,27 L12,27 Z" />
+    <!-- Seat (Black) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M11,21 Q20,17 29,21 L27,23 L12,23 Z" />
+    <!-- Step-through Floor & Front Apron (Red Scooty Pep) -->
+    <path
+        android:fillColor="#B91C1C"
+        android:pathData="M26,32 L40,32 L44,16 L39,16 L35,30 L26,30 Z" />
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M40,32 L51,31 Q52,23 47,16 L41,16 L40,32 Z" />
+    <!-- Front Fender (Red) -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M43,29 Q49,25 55,30 L52,32 Q49,29 45,31 Z" />
+    <!-- Handlebar & Headlight Visor -->
+    <path
+        android:fillColor="#991B1B"
+        android:pathData="M39,11 L47,11 L48,16 L40,16 Z" />
+    <!-- Headlight -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M47,12 L50,13.5 L47,15 Z" />
+    <!-- Chrome Mirror -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M42,11 L40,6 L37,6 L37,8 L40,8 L41,11 Z" />
+</vector>

@@ -1,0 +1,62 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="120">
+    <!-- Soft Shadow -->
+    <path
+        android:fillColor="#18000000"
+        android:pathData="M24,104 L216,104 Q224,104 224,108 Q224,112 216,112 L24,112 Q16,112 16,108 Q16,104 24,104 Z" />
+    <!-- GPIO Top Pins -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M56,14 L144,14 L144,22 L56,22 Z" />
+    <!-- Main Flipper Body (White Shell) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="2"
+        android:pathData="M28,22 L212,22 Q226,22 226,36 L226,88 Q226,102 212,102 L28,102 Q14,102 14,88 L14,36 Q14,22 28,22 Z" />
+    <!-- Dark IR Side Window -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M14,42 L22,42 L22,82 L14,82 Z" />
+    <!-- Screen Bezel -->
+    <path
+        android:fillColor="#181A1F"
+        android:pathData="M34,32 L138,32 Q144,32 144,38 L144,86 Q144,92 138,92 L34,92 Q28,92 28,86 L28,38 Q28,32 34,32 Z" />
+    <!-- Signature Flipper Orange LCD Screen -->
+    <path
+        android:fillColor="#FF8200"
+        android:pathData="M36,38 L136,38 L136,86 L36,86 Z" />
+    <!-- Mini Turn Arrow + 240m on Flipper LCD -->
+    <path
+        android:fillColor="#111315"
+        android:pathData="M56,76 L56,54 L46,54 L60,42 L74,54 L64,54 L64,76 Z" />
+    <path
+        android:fillColor="#111315"
+        android:pathData="M82,52 L124,52 L124,58 L82,58 Z" />
+    <path
+        android:fillColor="#111315"
+        android:pathData="M82,64 L114,64 L114,68 L82,68 Z" />
+    <!-- D-Pad Outer Ring -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1.5"
+        android:pathData="M174,34 A24,24 0 1,0 174,82 A24,24 0 1,0 174,34 Z" />
+    <!-- Orange OK Center Button -->
+    <path
+        android:fillColor="#FF8200"
+        android:pathData="M174,48 A10,10 0 1,0 174,68 A10,10 0 1,0 174,48 Z" />
+    <!-- Back Button -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1.5"
+        android:pathData="M208,68 A9,9 0 1,0 208,86 A9,9 0 1,0 208,68 Z" />
+    <!-- Lanyard Loop -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M214,34 A4,4 0 1,0 214,42 A4,4 0 1,0 214,34 Z" />
+</vector>

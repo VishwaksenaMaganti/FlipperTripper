@@ -1,0 +1,13 @@
+App(
+    appid="flipper_nav_ble",
+    name="Flipper Nav BLE",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="flipper_nav_ble_app",
+    requires=["gui", "bt", "notification"],
+    stack_size=4 * 1024,
+    fap_category="Bluetooth",
+    fap_icon="flipper_nav_ble.png",
+    fap_version="1.2",
+    fap_description="Tripper turn-by-turn navigation & map HUD over BLE",
+    sources=["flipper_nav_ble.c"],
+)

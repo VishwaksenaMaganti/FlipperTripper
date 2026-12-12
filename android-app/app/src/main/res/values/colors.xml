@@ -1,0 +1,26 @@
+<resources>
+    <color name="bg_dark">#0D0F12</color>
+    <color name="card_dark">#171A21</color>
+    <color name="card_stroke">#2A303C</color>
+    <color name="amber_primary">#F59E0B</color>
+    <color name="amber_dim">#92600A</color>
+    <color name="green_ok">#22C55E</color>
+    <color name="red_err">#EF4444</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+
+    <!-- Redline Moto / Flipper Hub Light Palette -->
+    <color name="light_primary">#AF101A</color>
+    <color name="light_primary_container">#D32F2F</color>
+    <color name="light_secondary">#474A52</color>
+    <color name="light_surface">#F6F7F9</color>
+    <color name="light_surface_lowest">#FFFFFF</color>
+    <color name="light_surface_low">#F1F3F5</color>
+    <color name="light_surface_container">#EAECEF</color>
+    <color name="light_on_surface">#111315</color>
+    <color name="light_on_surface_variant">#4B5058</color>
+    <color name="light_outline">#727882</color>
+    <color name="light_outline_variant">#D0D4DC</color>
+    <color name="flipper_orange">#C2410C</color>
+    <color name="moto_success">#15803D</color>
+</resources>

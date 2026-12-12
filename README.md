@@ -1,0 +1,127 @@
+# Flipper Nav BLE — Tripper Navigation System
+
+A Royal Enfield Tripper–style turn-by-turn navigation system using a **Flipper Zero** as the handlebar display (`flipper_nav_ble.fap`) paired over Bluetooth Low Energy (BLE) with an **Android companion app** (`FlipperTripperNav.apk`).
+
+---
+
+## Features
+
+### Flipper Zero App (`flipper_nav_ble.fap`)
+- **Turn HUD & Live 2D Map Modes:** Toggle between Turn-by-Turn HUD (directional arrow, next turn distance, street/direction cue, `THEN` upcoming maneuver strip, ETA, remaining distance, live RTC clock) and a heading-up 2D route map with turn node & rider puck.
+- **Landscape (`128x64`) & Portrait (`64x128`) Modes:** Switch screen orientation at any time for horizontal or vertical handlebar mounting.
+- **Rolling Marquee Directions:** Street names and instructions that exceed the card or `THEN` pill width automatically scroll across the display (`draw_rolling_text`, `240 ms` tick with initial pause) across both HUD and Map screens without overlapping adjacent telemetry.
+- **Auto Day/Night Backlight:** Automatically keeps the backlight **ON** at night (`18:00`–`06:00` via Flipper RTC) and **OFF** during daytime (`06:00`–`18:00`), with manual cycle override (`Auto -> On -> Off`).
+- **Haptic Turn Alerts:** Optional vibration alert (`sequence_single_vibro`) when the active turn instruction changes.
+- **Custom 10x10 App Icon:** Embedded 1-bit turn-right arrow icon (`flipper_nav_ble.png`) built into `.fap` metadata.
+
+### Android Companion App (`FlipperTripperNav.apk`)
+- **Navigate (`Tab 1`):**
+  - Daylight Google Maps tile map (`osmdroid` `MapView`) with place search (Nominatim) and turn-by-turn routing (OSRM), rendered with a red `#D32F2F` route polyline and rider marker.
+  - Top green `#0F766E` maneuver card + `#181A1F` `Then` secondary cue bar, floating telemetry (`Scooty Pep` + `Garage` mileage pill), bottom-left live speedometer with `60` limit badge, and bottom ETA/arrival ride sheet.
+  - **Google Maps App Integration:** One-tap launch into Google Maps (`google.navigation:`) plus a `NotificationListenerService` (`GoogleMapsNotificationListener`) that captures live turn notifications from `com.google.android.apps.maps` and streams them to Flipper.
+- **My Bike (`Tab 2`):**
+  - **Scooty Pep** vehicle showcase dashboard with live speed/distance/ETA telemetry.
+  - **Fuel Economy Calculator:** Syncs trip distance from active navigation, calculates fuel economy (`km/L`) from odometer delta or trip distance and fuel used (`L`), persists readings in `SharedPreferences`, and updates the map `Garage` pill.
+- **Flipper Hub (`Tab 3`):**
+  - BLE discovery and pairing for Flipper Zero, **automatic reconnection** (`FlipperBleManager.tryAutoConnect`) after first pairing across app launches, Bluetooth toggles, or unexpected drops, a **Forget** button to clear saved pairing, and Google Maps notification sync status.
+
+---
+
+## Flipper Zero Controls
+
+| Button | Action |
+| --- | --- |
+| `OK` | Toggle between **Turn HUD** and **2D Map Mode** |
+| `LEFT` / `RIGHT` | Toggle **Landscape (`128x64`)** / **Portrait (`64x128`)** orientation |
+| `UP` | Toggle **Vibration Alerts** on new turns |
+| `DOWN` | Cycle **Backlight Mode** (`Auto Day/Night` → `Always On` → `Always Off`) |
+| `BACK` | Exit app cleanly & restore default BLE profile |
+
+---
+
+## BLE Interface & Wire Protocol
+
+The Android app connects as a GATT Central to Flipper Zero's Serial BLE service (`bt_profile_start(bt, ble_profile_serial, NULL)`):
+
+- **Serial Service UUID:** `8fe5b3d5-2e7f-4a98-2a48-7acc60fe0000`
+- **RX Characteristic UUID:** `19ed82ae-ed21-4c9d-4145-228e62fe0000`
+- **TX Characteristic UUID:** `19ed82ae-ed21-4c9d-4145-228e61fe0000`
+- **Requested MTU:** `247` bytes (chunked writes up to `240` bytes per packet)
+
+Newline-terminated UTF-8 frames sent from Android to Flipper:
+
+1. **Navigation Telemetry Packet (`N`)**
+   ```text
+   N|<CODE>|<DIST>|<ETA>|<SPEED>|<INSTRUCTION>[|<THEN_TEXT>|<THEN_DIST>|<REM_DIST>]\n
+   ```
+   - `<CODE>`: `S` (Straight), `L` (Left), `R` (Right), `SL` (Slight Left), `SR` (Slight Right), `U` (U-Turn), `RB` (Roundabout), `F` (Arrive)
+   - Example: `N|R|250m|18m|42|Nandi Foothills Rd|THEN KEEP L|1.4km|14.2km\n`
+
+2. **Heading-Up 2D Map Packet (`M`)**
+   ```text
+   M|<ux>,<uy>,<hx>,<hy>|<x0>,<y0>;<x1>,<y1>;...\n
+   ```
+   - Pre-projected into Flipper's `128x64` canvas coordinates (`x` clamped `2..125`, `y` clamped `12..51`), looking ~`500 m` ahead at `9 m/px` scale (sampled up to `24` points on Android, `MAX_MAP_PTS = 28` on Flipper).
+
+---
+
+## Repository Structure
+
+```text
+.
+├── application.fam                   # Flipper Zero FAP manifest (Target 7, API 88.2)
+├── flipper_nav_ble.c                 # Flipper Zero C app (BLE serial, HUD/Map UI, marquee, RTC backlight)
+├── flipper_nav_ble.png               # 10x10 1-bit Flipper app icon
+├── dist/
+│   ├── flipper_nav_ble.fap           # Prebuilt Flipper Zero application
+│   └── FlipperTripperNav.apk         # Prebuilt Android debug APK
+├── android-app/
+│   ├── build.gradle.kts              # Top-level Gradle config
+│   ├── settings.gradle.kts           # Module configuration
+│   └── app/
+│       ├── build.gradle.kts          # App module config (minSdk 26, targetSdk 34, osmdroid 6.1.18)
+│       └── src/main/
+│           ├── AndroidManifest.xml
+│           ├── java/com/flipper/trippernav/
+│           │   ├── TripperApp.kt
+│           │   ├── MainActivity.kt
+│           │   ├── ble/FlipperBleManager.kt
+│           │   └── nav/
+│           │       ├── NavModels.kt
+│           │       ├── RoutingRepository.kt
+│           │       ├── NavigationService.kt
+│           │       └── GoogleMapsNotificationListener.kt
+│           └── res/                  # Layouts, drawables, Redline Moto palette
+└── stitch_apex_moto_navigator.zip    # Flipper LCD HTML reference templates
+```
+
+---
+
+## Prebuilt Installation
+
+1. **Flipper Zero:** Copy `dist/flipper_nav_ble.fap` to your Flipper SD card under `/ext/apps/Bluetooth/flipper_nav_ble.fap` and launch **Apps → Bluetooth → Flipper Nav BLE**.
+2. **Android Phone:** Install `dist/FlipperTripperNav.apk`. Grant **Location**, **Nearby Devices / Bluetooth**, and (if syncing with the official Google Maps app) **Notification Access** for *Tripper Google Maps Sync* in the **Flipper** tab.
+3. Pair once via **Connect Flipper**; subsequent launches automatically reconnect to your saved Flipper Zero.
+
+---
+
+## Building from Source
+
+### 1. Build Flipper Zero `.fap`
+Requires [uFBT](https://pypi.org/project/ufbt/) (`uv tool run ufbt` or `ufbt`):
+
+```bash
+python -m uv tool run ufbt
+```
+
+Output `.fap` is installed to `dist/flipper_nav_ble.fap`.
+
+### 2. Build Android APK
+Requires **JDK 17** and **Android SDK (API 34)**:
+
+```bash
+cd android-app
+./gradlew assembleDebug --no-daemon
+```
+
+> **Note:** `android-app/app/build.gradle.kts` directs Gradle's intermediate build output to `${java.io.tmpdir}/flipper_tripper_build/app` to prevent cloud-sync file locks. After building, copy `outputs/apk/debug/app-debug.apk` from that directory to `dist/FlipperTripperNav.apk`.
