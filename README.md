@@ -1,6 +1,25 @@
-# Flipper Nav BLE — Tripper Navigation System
+# FlipperTripper (`flipper_nav_ble`) — Turn-by-Turn Navigation for Flipper Zero & Android
 
-A Royal Enfield Tripper–style turn-by-turn navigation system using a **Flipper Zero** as the handlebar display (`flipper_nav_ble.fap`) paired over Bluetooth Low Energy (BLE) with an **Android companion app** (`FlipperTripperNav.apk`).
+A Royal Enfield Tripper–style turn-by-turn navigation system that turns a **Flipper Zero** into a handlebar navigation & map display (`flipper_nav_ble.fap`), wirelessly fed over Bluetooth Low Energy (BLE) from an **Android companion app** (`FlipperTripperNav.apk`).
+
+---
+
+## What It Does
+
+**FlipperTripper** lets you keep your phone safely in your pocket while mounting your **Flipper Zero** on your scooter or motorcycle handlebar:
+
+1. **Plan or Sync Routes on Android:** Search destinations and route directly inside the Android app on a daylight Google Maps tile map (Nominatim geocoding + OSRM routing), **or** start navigation in the official **Google Maps** app (`google.navigation:`).
+2. **Stream Telemetry Over BLE:** The Android app's foreground `NavigationService` and `GoogleMapsNotificationListener` extract the upcoming maneuver type, distance to turn, full street instruction, secondary `Then` cue, ETA, speed, remaining distance, and heading-up 2D route geometry, and stream compact framed packets to Flipper Zero over BLE Serial.
+3. **Ride with a Dedicated Handlebar Display:** Flipper Zero renders either a high-contrast **Turn HUD** (directional arrow, distance, scrolling street name, next `Then` step, ETA, and live RTC clock) or a **Live 2D Route Map** in **Landscape (`128x64`)** or **Portrait (`64x128`)** mode, vibrates on new turns, and automatically turns the screen backlight **ON at night (`18:00`–`06:00`)** and **OFF during daytime**.
+4. **Track Vehicle & Fuel Economy:** Inside **My Bike**, track your **Scooty Pep** trip distance and compute fuel efficiency (`km/L`) synced directly to the map overlay badge, while **Flipper Zero Hub** remembers your paired Flipper and reconnects automatically after first pairing.
+
+---
+
+## Screenshots
+
+| Active Turn-by-Turn Navigation | Bike Dashboard & Fuel Calculator | Flipper Zero Connection Hub |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/navigate_screen.jpg" width="240" alt="Active Turn-by-Turn Navigation Screen"/> | <img src="docs/screenshots/my_bike_screen.jpg" width="240" alt="Scooty Pep Vehicle Dashboard and Fuel Economy Calculator"/> | <img src="docs/screenshots/flipper_hub_screen.jpg" width="240" alt="Flipper Zero BLE Connection Hub"/> |
 
 ---
 
@@ -16,7 +35,7 @@ A Royal Enfield Tripper–style turn-by-turn navigation system using a **Flipper
 
 ### Android Companion App (`FlipperTripperNav.apk`)
 - **Navigate (`Tab 1`):**
-  - Daylight Google Maps tile map (`osmdroid` `MapView`) with place search (Nominatim) and turn-by-turn routing (OSRM), rendered with a red `#D32F2F` route polyline and rider marker.
+  - Daylight Google Maps tile map (`osmdroid` `MapView`) with place search (Nominatim) and turn-by-turn routing (OSRM), rendered with a red `#D32F2F` route polyline and Red Scooty Pep rider marker.
   - Top green `#0F766E` maneuver card + `#181A1F` `Then` secondary cue bar, floating telemetry (`Scooty Pep` + `Garage` mileage pill), bottom-left live speedometer with `60` limit badge, and bottom ETA/arrival ride sheet.
   - **Google Maps App Integration:** One-tap launch into Google Maps (`google.navigation:`) plus a `NotificationListenerService` (`GoogleMapsNotificationListener`) that captures live turn notifications from `com.google.android.apps.maps` and streams them to Flipper.
 - **My Bike (`Tab 2`):**
@@ -69,9 +88,12 @@ Newline-terminated UTF-8 frames sent from Android to Flipper:
 
 ```text
 .
+├── README.md
 ├── application.fam                   # Flipper Zero FAP manifest (Target 7, API 88.2)
 ├── flipper_nav_ble.c                 # Flipper Zero C app (BLE serial, HUD/Map UI, marquee, RTC backlight)
 ├── flipper_nav_ble.png               # 10x10 1-bit Flipper app icon
+├── docs/
+│   └── screenshots/                  # Companion Android app screenshots
 ├── dist/
 │   ├── flipper_nav_ble.fap           # Prebuilt Flipper Zero application
 │   └── FlipperTripperNav.apk         # Prebuilt Android debug APK
