@@ -1,6 +1,6 @@
 # FlipperTripper (`flipper_nav_ble`) — Turn-by-Turn Navigation for Flipper Zero & Android
 
-A Royal Enfield Tripper–style turn-by-turn navigation system that turns a **Flipper Zero** into a handlebar navigation & map display (`flipper_nav_ble.fap`), wirelessly fed over Bluetooth Low Energy (BLE) from an **Android companion app** (`FlipperTripperNav.apk`).
+A dedicated turn-by-turn navigation system that turns a **Flipper Zero** into a handlebar navigation & map display (`flipper_nav_ble.fap`), wirelessly fed over Bluetooth Low Energy (BLE) from an **Android companion app** (`FlipperTripperNav.apk`).
 
 ---
 
